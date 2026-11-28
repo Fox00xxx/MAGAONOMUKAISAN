@@ -91,19 +91,33 @@
             outline-offset: 3px;
         }
 
-        /* JS有効時のみ初期状態を透明にする（安全装置） */
+        /* Scroll reveal: JavaScriptが使える場合だけ非表示から開始する */
+        .reveal-on-scroll {
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
         .js-ready .reveal-on-scroll:not(.is-visible) {
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(24px);
         }
 
-        .reveal-on-scroll {
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal-on-scroll.is-visible {
+        .js-ready .reveal-on-scroll.is-visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-on-scroll,
+            .solid-card,
+            .works-item {
+                transition: none !important;
+            }
+
+            .js-ready .reveal-on-scroll:not(.is-visible) {
+                opacity: 1;
+                transform: none;
+            }
         }
 
         /* Solid panel without flashy glowing gradients */
@@ -128,24 +142,6 @@
         }
         .hover-accent:hover {
             color: #0066ff;
-        }
-
-        /* Scroll Reveal Animation */
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* 安全装置：JavaScriptが無効な環境では最初から表示する */
-        noscript .reveal-on-scroll {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal-on-scroll.is-visible {
-            opacity: 1;
-            transform: translateY(0);
         }
 
         /* Custom minimal scrollbar */
@@ -185,6 +181,14 @@
             opacity: 1;
             transition: max-height 0.5s ease-in-out, opacity 0.4s ease, padding 0.3s ease;
         }
+
+        .environment-content.is-open {
+            max-height: 900px;
+        }
+
+        .movie-content.is-open {
+            max-height: 1400px;
+        }
     </style>
 </head>
 <body class="selection:bg-brand-blue selection:text-white">
@@ -192,10 +196,9 @@
     <header class="fixed top-0 left-0 w-full z-50 bg-brand-black/90 backdrop-blur-md border-b border-brand-border/60 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             
-            <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-                <img src="MUKAI.jpg" alt="真顔の向井さん Icon" class="w-9 h-9 rounded-full border border-brand-border object-cover group-hover:border-brand-blue transition-colors" onerror="this.onerror=null; this.src='https://placehold.co/100x100/18181c/ffffff?text=MUKAI';">
-                <span class="site-name font-bold text-lg sm:text-xl tracking-wider text-white group-hover:text-brand-blue transition-colors">
-                    真顔の向井さん
+            <a href="#top" aria-label="真顔の向井さん トップへ" class="group focus:outline-none">
+                <span class="relative block h-10 w-44 overflow-hidden sm:h-12 sm:w-52" aria-hidden="true">
+                    <img src="signature-logo.png" alt="" class="pointer-events-none absolute left-0 top-1/2 w-full max-w-none -translate-y-1/2 select-none">
                 </span>
             </a>
 
@@ -252,7 +255,7 @@
             <div class="absolute inset-0 bg-black/50"></div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal-on-scroll">
             <h1 class="text-4xl sm:text-7xl md:text-8xl font-black tracking-tighter text-white uppercase mb-4">
                 真顔の向井さん
             </h1>
@@ -396,39 +399,61 @@
                 <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">MOVIE</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-on-scroll">
-                <!-- Video 1 -->
-                <a href="https://youtu.be/SB6RyebskJU" target="_blank" rel="noopener noreferrer" class="group block">
+            <div class="mx-auto max-w-md reveal-on-scroll">
+                <!-- Video 1: Latest -->
+                <a href="https://youtu.be/09GdXcSXip4" target="_blank" rel="noopener noreferrer" class="group block">
                     <div class="relative overflow-hidden rounded-lg aspect-video mb-4 border border-brand-border group-hover:border-brand-blue transition-colors">
-                        <img src="https://img.youtube.com/vi/SB6RyebskJU/maxresdefault.jpg" alt="UTAUcover / 私が明日死ぬなら" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img src="https://img.youtube.com/vi/09GdXcSXip4/maxresdefault.jpg" alt="真顔の向井さん 最新動画" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors flex items-center justify-center">
                             <i class="fa-solid fa-play text-3xl text-white/80 group-hover:text-brand-blue transition-colors" aria-hidden="true"></i>
                         </div>
                     </div>
-                    <h3 class="text-sm font-bold text-white group-hover:text-brand-blue transition-colors">UTAUcover / 私が明日死ぬなら</h3>
+                    <h3 class="text-sm font-bold text-white group-hover:text-brand-blue transition-colors">NEW MOVIE</h3>
                 </a>
+            </div>
 
-                <!-- Video 2 -->
-                <a href="https://youtu.be/6AFlgF3NKUw" target="_blank" rel="noopener noreferrer" class="group block">
-                    <div class="relative overflow-hidden rounded-lg aspect-video mb-4 border border-brand-border group-hover:border-brand-blue transition-colors">
-                        <img src="https://img.youtube.com/vi/6AFlgF3NKUw/maxresdefault.jpg" alt="PVSF2026Sp / 超深淵帯" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors flex items-center justify-center">
-                            <i class="fa-solid fa-play text-3xl text-white/80 group-hover:text-brand-blue transition-colors" aria-hidden="true"></i>
-                        </div>
-                    </div>
-                    <h3 class="text-sm font-bold text-white group-hover:text-brand-blue transition-colors">PVSF2026Sp / 超深淵帯</h3>
-                </a>
+            <div class="mx-auto mt-8 max-w-7xl reveal-on-scroll" style="--reveal-delay: 100ms;">
+                <button id="movie-viewmore-btn" type="button" aria-expanded="false" aria-controls="movie-details" class="mx-auto flex items-center gap-2 rounded border border-brand-border px-8 py-3 text-xs font-mono text-white transition-all hover:border-brand-blue focus:outline-none">
+                    <span>ほかの動画を見る</span>
+                    <i id="movie-viewmore-icon" class="fa-solid fa-chevron-down transition-transform duration-300" aria-hidden="true"></i>
+                </button>
 
-                <!-- Video 3 -->
-                <a href="https://youtu.be/8ImHr9uvGXM" target="_blank" rel="noopener noreferrer" class="group block">
-                    <div class="relative overflow-hidden rounded-lg aspect-video mb-4 border border-brand-border group-hover:border-brand-blue transition-colors">
-                        <img src="https://img.youtube.com/vi/8ImHr9uvGXM/maxresdefault.jpg" alt="PVSF2025S / 花弁、それにまつわる音声" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors flex items-center justify-center">
-                            <i class="fa-solid fa-play text-3xl text-white/80 group-hover:text-brand-blue transition-colors" aria-hidden="true"></i>
-                        </div>
+                <div id="movie-details" class="accordion-content movie-content">
+                    <div class="grid grid-cols-1 gap-8 pt-8 md:grid-cols-3">
+                        <!-- Video 2 -->
+                        <a href="https://youtu.be/SB6RyebskJU" target="_blank" rel="noopener noreferrer" class="group block">
+                            <div class="relative overflow-hidden rounded-lg aspect-video mb-4 border border-brand-border group-hover:border-brand-blue transition-colors">
+                                <img src="https://img.youtube.com/vi/SB6RyebskJU/maxresdefault.jpg" alt="UTAUcover / 私が明日死ぬなら" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                                    <i class="fa-solid fa-play text-3xl text-white/80 group-hover:text-brand-blue transition-colors" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-sm font-bold text-white group-hover:text-brand-blue transition-colors">UTAUcover / 私が明日死ぬなら</h3>
+                        </a>
+
+                        <!-- Video 3 -->
+                        <a href="https://youtu.be/6AFlgF3NKUw" target="_blank" rel="noopener noreferrer" class="group block">
+                            <div class="relative overflow-hidden rounded-lg aspect-video mb-4 border border-brand-border group-hover:border-brand-blue transition-colors">
+                                <img src="https://img.youtube.com/vi/6AFlgF3NKUw/maxresdefault.jpg" alt="PVSF2026Sp / 超深淵帯" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                                    <i class="fa-solid fa-play text-3xl text-white/80 group-hover:text-brand-blue transition-colors" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-sm font-bold text-white group-hover:text-brand-blue transition-colors">PVSF2026Sp / 超深淵帯</h3>
+                        </a>
+
+                        <!-- Video 4 -->
+                        <a href="https://youtu.be/8ImHr9uvGXM" target="_blank" rel="noopener noreferrer" class="group block">
+                            <div class="relative overflow-hidden rounded-lg aspect-video mb-4 border border-brand-border group-hover:border-brand-blue transition-colors">
+                                <img src="https://img.youtube.com/vi/8ImHr9uvGXM/maxresdefault.jpg" alt="PVSF2025S / 花弁、それにまつわる音声" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                                    <i class="fa-solid fa-play text-3xl text-white/80 group-hover:text-brand-blue transition-colors" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-sm font-bold text-white group-hover:text-brand-blue transition-colors">PVSF2025S / 花弁、それにまつわる音声</h3>
+                        </a>
                     </div>
-                    <h3 class="text-sm font-bold text-white group-hover:text-brand-blue transition-colors">PVSF2025S / 花弁、それにまつわる音声</h3>
-                </a>
+                </div>
             </div>
         </div>
     </section>
@@ -458,70 +483,6 @@
                     <div class="accordion-content bg-brand-dark px-6">
                         <div class="py-4 text-xs text-slate-300 border-t border-brand-border/50">
                             神奈川県にて生を受ける。
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2021 -->
-                <div class="relative z-10 works-item bg-brand-panel border border-brand-border rounded overflow-hidden">
-                    <button class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none works-accordion-btn">
-                        <div class="flex items-center gap-4">
-                            <span class="text-xl font-bold font-mono text-orange-500">2021</span>
-                            <span class="text-sm font-bold text-white">YouTubeを開設。ゆっくりを始める。</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-300"></i>
-                    </button>
-                    <div class="accordion-content bg-brand-dark px-6">
-                        <div class="py-4 text-xs text-slate-300 border-t border-brand-border/50">
-                            動画投稿サイトYouTubeにてチャンネルを開設し、ゆっくり実況・解説などのコンテンツ制作を開始する。
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2022 -->
-                <div class="relative z-10 works-item bg-brand-panel border border-brand-border rounded overflow-hidden">
-                    <button class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none works-accordion-btn">
-                        <div class="flex items-center gap-4">
-                            <span class="text-xl font-bold font-mono text-orange-500">2022</span>
-                            <span class="text-sm font-bold text-white">ー</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-300"></i>
-                    </button>
-                    <div class="accordion-content bg-brand-dark px-6">
-                        <div class="py-4 text-xs text-slate-300 border-t border-brand-border/50">
-                            活動継続。
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2023 -->
-                <div class="relative z-10 works-item bg-brand-panel border border-brand-border rounded overflow-hidden">
-                    <button class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none works-accordion-btn">
-                        <div class="flex items-center gap-4">
-                            <span class="text-xl font-bold font-mono text-orange-500">2023</span>
-                            <span class="text-sm font-bold text-white">Xを開設。本格的に活動を開始</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-300"></i>
-                    </button>
-                    <div class="accordion-content bg-brand-dark px-6">
-                        <div class="py-4 text-xs text-slate-300 border-t border-brand-border/50">
-                            X（旧Twitter）アカウントを開設し、SNSでの発信や交流を通じて本格的な活動をスタート。
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2024 -->
-                <div class="relative z-10 works-item bg-brand-panel border border-brand-border rounded overflow-hidden">
-                    <button class="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none works-accordion-btn">
-                        <div class="flex items-center gap-4">
-                            <span class="text-xl font-bold font-mono text-orange-500">2024</span>
-                            <span class="text-sm font-bold text-white">チャンネル改装・ジャンル変更</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-300"></i>
-                    </button>
-                    <div class="accordion-content bg-brand-dark px-6">
-                        <div class="py-4 text-xs text-slate-300 border-t border-brand-border/50">
-                            YouTubeチャンネルのデザインや方向性を一新。新たなジャンルへの挑戦を開始する。
                         </div>
                     </div>
                 </div>
@@ -736,7 +697,7 @@
     </section>
 
     <footer class="py-12 border-t border-brand-border bg-brand-black text-center text-slate-500 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 reveal-on-scroll">
             <!-- One clear social destination for each platform -->
             <div class="flex flex-wrap justify-center gap-3">
                 <a href="https://x.com/KZNM_M4" target="_blank" rel="noopener noreferrer" class="social-link px-5 py-2.5 rounded bg-brand-panel border border-brand-border hover:border-white text-xs font-mono text-slate-300 hover:text-white">
@@ -747,6 +708,37 @@
                     <i class="fa-brands fa-youtube text-sm text-red-500"></i> YouTube チャンネル
                 </a>
             </div>
+
+            <section class="mx-auto max-w-2xl border-y border-brand-border/60 text-left">
+                <button id="environment-toggle" type="button" aria-expanded="false" aria-controls="environment-details" class="flex w-full items-center justify-between gap-4 py-4 text-left text-xs font-bold tracking-widest text-slate-200 transition-colors hover:text-brand-cyan">
+                    <span>推奨環境</span>
+                    <i id="environment-icon" class="fa-solid fa-chevron-down text-slate-500 transition-transform duration-300" aria-hidden="true"></i>
+                </button>
+                <div id="environment-details" class="accordion-content environment-content">
+                    <div class="space-y-5 border-t border-brand-border/50 py-5 text-xs leading-relaxed text-slate-300">
+                        <p><span class="font-bold text-white">対応デバイス：</span>PC / タブレット / スマートフォン</p>
+                        <dl class="space-y-3">
+                            <div>
+                                <dt class="font-bold text-white">■Android：</dt>
+                                <dd>Android 6.0以上。標準ブラウザまたはChrome最新版</dd>
+                            </div>
+                            <div>
+                                <dt class="font-bold text-white">■iPhone：</dt>
+                                <dd>iOS12以上。Safari最新版</dd>
+                            </div>
+                            <div>
+                                <dt class="font-bold text-white">■Windows：</dt>
+                                <dd>Windows10以上。Microsoft EdgeまたはChromeの最新版</dd>
+                            </div>
+                            <div>
+                                <dt class="font-bold text-white">■Mac OS：</dt>
+                                <dd>macOS Catalina 10.15以上。SafariまたはChromeの最新版</dd>
+                            </div>
+                        </dl>
+                        <p class="border-t border-brand-border/50 pt-5">本サイトはgithubを使用しています。お使いのブラウザでブラウザの拡張機能（広告ブロックなど）やセキュリティ設定の干渉やブラウザのキャッシュが古い状態になっていますと動作いたしませんので、更新してご利用ください。</p>
+                    </div>
+                </div>
+            </section>
 
             <p class="font-mono text-[10px] tracking-widest uppercase text-slate-600">&copy; 真顔の向井さん All Rights Reserved.</p>
         </div>
@@ -795,7 +787,7 @@
                             obs.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.1 });
+                }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
                 revealElements.forEach(el => observer.observe(el));
             } else {
                 // Observer非対応ブラウザ用フォールバック
@@ -838,7 +830,34 @@
                 });
             });
 
-            // 4. COLLABS VIEW MORE Toggle
+            // 4. 推奨環境 Accordion Toggle
+            const environmentToggle = document.getElementById('environment-toggle');
+            const environmentDetails = document.getElementById('environment-details');
+            const environmentIcon = document.getElementById('environment-icon');
+
+            if (environmentToggle && environmentDetails && environmentIcon) {
+                environmentToggle.addEventListener('click', () => {
+                    const isOpen = environmentDetails.classList.toggle('is-open');
+                    environmentToggle.setAttribute('aria-expanded', String(isOpen));
+                    environmentIcon.classList.toggle('rotate-180', isOpen);
+                });
+            }
+
+            // 5. MOVIE View More Toggle
+            const movieViewmoreBtn = document.getElementById('movie-viewmore-btn');
+            const movieDetails = document.getElementById('movie-details');
+            const movieViewmoreIcon = document.getElementById('movie-viewmore-icon');
+
+            if (movieViewmoreBtn && movieDetails && movieViewmoreIcon) {
+                movieViewmoreBtn.addEventListener('click', () => {
+                    const isOpen = movieDetails.classList.toggle('is-open');
+                    movieViewmoreBtn.setAttribute('aria-expanded', String(isOpen));
+                    movieViewmoreBtn.querySelector('span').textContent = isOpen ? '閉じる' : 'ほかの動画を見る';
+                    movieViewmoreIcon.classList.toggle('rotate-180', isOpen);
+                });
+            }
+
+            // 6. COLLABS VIEW MORE Toggle
             const collabsBtn = document.getElementById('collabs-viewmore-btn');
             const collabsDetails = document.getElementById('collabs-details');
             const collabsIcon = document.getElementById('collabs-icon');
@@ -858,7 +877,7 @@
                 });
             }
 
-            // 5. Q&A Accordion Toggle
+            // 7. Q&A Accordion Toggle
             document.querySelectorAll('.qa-toggle-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const content = btn.nextElementSibling;
@@ -870,7 +889,7 @@
                 });
             });
 
-            // 6. Contact Form Ajax Handler
+            // 8. Contact Form Ajax Handler
             const contactForm = document.getElementById('contact-form');
             const contactModal = document.getElementById('contact-modal');
             const submitBtn = document.getElementById('submit-btn');
